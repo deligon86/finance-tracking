@@ -1,0 +1,90 @@
+<AddTransactionView>:
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: '10dp'
+        MDBoxLayout:
+            size_hint_y: None
+            height: '60dp'
+            padding: '5dp'
+            MDLabel:
+                text: "Add Transaction"
+                role: "small"
+                font_style: "Display"
+                bold: True
+                solid: True
+
+            MDBoxLayout:
+                adaptive_width: True
+                spacing: '10dp'
+                MDButton:
+                    MDButtonText:
+                        text: "Import"
+            #MDBoxLayout:
+            #    size_hint_x: .7
+
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: '5dp'
+            MDBoxLayout:
+                # transactions details
+                MDBoxLayout:
+                    orientation: "vertical"
+                    id: trans_core
+                    TransactionAddItem:
+                        name: "Transaction ID"
+                    TransactionAddItem:
+                        name: "Wallet ID"
+                    TransactionAddItem:
+                        name: "Amount"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    id: trans_extra
+                    TransactionAddItem:
+                        name: "Recipient"
+                    TransactionAddItem:
+                        name: "Category"
+                    TransactionAddItem:
+                        name: "Date"
+                        hint_text: "yy/mm/dd hh:mm"
+
+            MDBoxLayout:
+                # transaction description
+                orientation: "vertical"
+                theme_bg_color: "Custom"
+                radius: '5dp'
+                spacing: '5dp'
+                padding: '5dp'
+                md_bg_color: self.theme_cls.surfaceContainerHighColor
+                MDLabel:
+                    adaptive_height: True
+                    text: "Description"
+                    solid: True
+                    bold: True
+                    font_style: "Headline"
+                    role: "small"
+                    padding: [10, 0, 0, 0]
+
+                MDBoxLayout:
+                    MDTextField:
+                        multiline: True
+                        id: description
+
+            MDFloatLayout:
+                # button
+                size_hint_y: .3
+                MDButton:
+                    pos_hint: {'center_x': .5,'center_y': .5}
+                    on_release: root.add_transaction()
+                    MDButtonText:
+                        text: "Add"
+
+<TransactionAddItem>:
+    padding: '10dp'
+    spacing: '5dp'
+    MDLabel:
+        text: root.name
+    MDTextField:
+        id: field
+        on_text_validate: root.set_value()
+        MDTextFieldHintText:
+            text: root.hint_text

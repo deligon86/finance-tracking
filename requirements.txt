@@ -1,0 +1,6 @@
+camelot_py
+Kivy
+https://github.com/kivymd/KivyMD/archive/master.zip
+numpy
+pandas
+scipy

@@ -1,0 +1,72 @@
+<TransactionHistoryView>:
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: '10dp'
+        padding: '10dp'
+        MDBoxLayout:
+            # header
+            size_hint_y: None
+            height: '62dp'
+
+            MDBoxLayout:
+                MDLabel:
+                    role: "small"
+                    font_style: "Display"
+                    text: "Transactions"
+                    bold: True
+                    solid: True
+            MDBoxLayout:
+                adaptive_width: True
+                spacing: '5dp'
+                MDIconButton:
+                    icon: "dots-horizontal"
+                    pos_hint: {'center_y': .5}
+                MDButton:
+                    pos_hint: {'center_y': .5}
+                    MDButtonText:
+                        text: "Export"
+
+        MDBoxLayout:
+            padding: '10dp'
+            spacing: '10dp'
+            orientation: "vertical"
+            MDBoxLayout:
+                size_hint_y: None
+                height: '52dp'
+                MDAnchorLayout:
+                    anchor_x: "left"
+                    MDBoxLayout:
+                        spacing: '10dp'
+                        MDLabel:
+                            adaptive_width: True
+                            text: "Transactions"
+                            bold: True
+                            role: "small"
+                            font_style: "Headline"
+                        MDBoxLayout:
+                            size_hint_x: .7
+                        MDTextField:
+                            id: search
+                            on_text_validate: root.search_transaction(self.text)
+                            MDTextFieldLeadingIcon:
+                                icon: "magnify"
+                                bold: True
+                            MDTextFieldHintText:
+                                text: "Search transaction"
+
+                MDAnchorLayout:
+                    anchor_x: "right"
+                    size_hint_x: .7
+                    MDBoxLayout:
+                        spacing: '10dp'
+                        MDBoxLayout:
+                        MDIconButton:
+                            icon: 'refresh'
+                            on_release: root.refresh()
+                        MDButton:
+                            MDButtonText:
+                                text: "Aug 2025"
+                        MDIconButton:
+                            icon: "dots-vertical"
+            MDBoxLayout:
+                id: table_parent

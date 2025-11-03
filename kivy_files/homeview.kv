@@ -1,0 +1,225 @@
+<HomeView>:
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: '10dp'
+        spacing: '10dp'
+        MDBoxLayout:
+            size_hint_y: None
+            height: '52dp'
+            MDBoxLayout:
+                MDLabel:
+                    role: "small"
+                    font_style: "Display"
+                    text: "Dashboard"
+                    bold: True
+                    solid: True
+
+            MDBoxLayout:
+                size_hint_x: .5
+                spacing: '10dp'
+                MDBoxLayout:
+                    adaptive_width: True
+                    spacing: '5dp'
+                    MDIconButton:
+                        icon: "bell-outline"
+                        pos_hint: {'center_y': .5}
+                    MDIconButton:
+                        icon: "cog-outline"
+                        pos_hint: {'center_y': .5}
+
+                ProfileContainer:
+                    image: "assets/images/profile.jpg"
+                    name: "Edwin Haro"
+                    email_address: "haroedwin337@gmail.com"
+
+        MDBoxLayout:
+            spacing: '5dp'
+            MDBoxLayout:
+                orientation: "vertical"
+                #size_hint_y: .8
+                spacing: '10dp'
+                MDBoxLayout:
+                    size_hint_y: .65
+                    spacing: '10dp'
+                    DashboardCard:
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: '42dp'
+                            MDLabel:
+                                text: "My Balance"
+                            MDButton:
+                                on_release: root.on_date_button_press("my_balance")
+                                id: balance_button
+                                MDButtonText:
+                                    text: "AllTime"
+                        MDBoxLayout:
+                            size_hint_y: .25
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            MDLabel:
+                                text: "Total balance"
+                                theme_text_color: "Custom"
+
+                            MoneyLabel:
+                                currency: "$"
+                                id: total_balance
+                                amount: 74503.00
+
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: .8
+                            DashboardItemLabelLink:
+                                id: total_earned
+                                text: "Total earned income"
+                                icon: "credit-card-outline"
+                                amount: 124000.00
+                                currency: "$"
+
+                            DashboardItemLabelLink:
+                                id: total_income
+                                text: "Total income"
+                                icon: "flash-outline"
+                                amount: 100000.00
+                                currency: "$"
+                    DashboardCard:
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: '42dp'
+                            MDLabel:
+                                text: "Expenses"
+                            MDButton:
+                                id: expense_button
+                                on_release: root.on_date_button_press("expense")
+                                MDButtonText:
+                                    text: "Aug 2025"
+                        MDBoxLayout:
+                            # chart
+                            id: expense_chart_parent
+                            padding: dp(5)
+
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: '60dp'
+                            MoneyLabel:
+                                id: total_expense
+                                amount: 28000
+                                font_role: "small"
+                    DashboardCard:
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: '42dp'
+                            MDLabel:
+                                text: "My Income"
+                            MDButton:
+                                id: income_button
+                                on_release: root.on_date_button_press("my_income")
+                                MDButtonText:
+                                    text: "Aug 2024"
+
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            MDBoxLayout:
+                                size_hint_y: .5
+
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                MDLabel:
+                                    text: "Total income"
+                                    role: "medium"
+                                    adaptive_height: True
+                                MoneyLabel:
+                                    id: monthly_income
+                                    amount: 101333
+
+                            MDBoxLayout:
+                                size_hint_y: .8
+                                #height: '62dp'
+                                id: income_division
+                                spacing: '6dp'
+                                Separator:
+                                DashboardItemIncomeAmountItem:
+                                    category: "salary"
+                                    amount: 28300
+                                Separator:
+                                DashboardItemIncomeAmountItem:
+                                    category: "Business"
+                                    amount: 38500
+                                Separator:
+                                DashboardItemIncomeAmountItem:
+                                    category: "Investment"
+                                    amount: 34400
+
+                DashboardCard:
+                    orientation: "vertical"
+                    spacing: '5dp'
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: '82dp'
+                        orientation: "vertical"
+                        # header
+                        MDBoxLayout:
+
+                            MDLabel:
+                                text: "Statistics"
+                                font_style: "Headline"
+                                role: "small"
+                                #theme_font_size: "Custom"
+                                #font_size: "20sp"
+                                halign: "left"
+                                valign: "center"
+                                bold: True
+                                pos_hint: {"center_x": .5, "center_y": .5}
+                            MDBoxLayout:
+                                adaptive_width: True
+                                spacing: '10dp'
+                                MDIconButton:
+                                    icon: "dots-horizontal"
+                                    pos_hint: {"center_x": .5, "center_y": .5}
+                                MDButton:
+                                    id: statistics_button
+                                    pos_hint: {"center_x": .5, "center_y": .5}
+                                    on_release: root.on_date_button_press("statistics")
+                                    MDButtonText:
+                                        text: "Aug 2025"
+                                    MDButtonIcon:
+                                        icon: "chevron-down"
+                                        #pos_hint: {"center_x": .5, "center_y": .5}
+
+                        MDBoxLayout:
+                            id: statistics_info_header
+                            size_hint:.35, .8
+                            DashboardStatisticsInfoItem:
+                                amount: 102000
+                                id: stats_income
+                            DashboardStatisticsInfoItem:
+                                id: stats_expense
+                                amount: 14000
+                                category: "expense"
+
+                    MDBoxLayout:
+                        id: chart_parent
+
+            MDBoxLayout:
+                size_hint_x: .35
+                # side bar
+                padding: '5dp'
+                orientation: "vertical"
+                spacing: '5dp'
+                DashboardCard:
+                    orientation: "vertical"
+                    focus_behavior: False
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: '48dp'
+                        spacing: '5dp'
+                        MDFloatLayout:
+                            size_hint_x: .2
+                            MDIcon:
+                                icon: "chart-line-variant"
+                                pos_hint: {"center_x": .5, "center_y": .5}
+                        MDLabel:
+                            text: "Activities"
+                            font_style: "Headline"
+                            role: "small"
+                    MDBoxLayout:
+                        # content

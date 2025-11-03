@@ -1,0 +1,36 @@
+MDBoxLayout:
+    MDNavigationRail:
+        MDNavigationRailMenuButton:
+            icon: "menu"
+
+        MDNavigationRailItem:
+            on_active: app.change_screen("home")
+            MDNavigationRailItemIcon:
+                icon: "home"
+            MDNavigationRailItemLabel:
+                text: "Home"
+        MDNavigationRailItem:
+            on_active: app.change_screen("history")
+            MDNavigationRailItemIcon:
+                icon: "history"
+            MDNavigationRailItemLabel:
+                text: "History"
+        MDNavigationRailItem:
+            on_active: app.change_screen("add")
+            MDNavigationRailItemIcon:
+                icon: "hand-coin"
+            MDNavigationRailItemLabel:
+                text: "Add"
+        MDNavigationRailItem:
+            on_active: app.change_screen("settings")
+            MDNavigationRailItemIcon:
+                icon: "cog"
+            MDNavigationRailItemLabel:
+                text: "Setting"
+
+    MDBoxLayout:
+        theme_bg_color: "Custom"
+        radius: 0
+        md_bg_color: self.theme_cls.surfaceContainerHighestColor
+        MDScreenManager:
+            id: manager

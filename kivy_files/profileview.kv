@@ -1,0 +1,33 @@
+<ProfileView>:
+
+<ProfileContainer>:
+    radius: 10
+    spacing: '5dp'
+    padding: '5dp'
+    FitImage:
+        id: profile_img
+        size_hint: None, None
+        width: root.height * 90/100
+        height: self.width
+        source: root.image
+        radius: root.height
+        pos_hint: {'center_y': .5}
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: '2dp'
+        MDLabel:
+            bold: True
+            text: root.name
+            shorten: True
+            shorten_from: "right"
+        MDLabel:
+            theme_text_color: "Secondary"
+            text: root.email_address
+            role: "medium"
+            shorten: True
+            shorten_from: "right"
+    MDIconButton:
+        icon: "chevron-down"
+        pos_hint: {'center_y': .5}
+
